@@ -35,21 +35,9 @@ Upload any PDF and ask:
 - *"Which figures support the author's main argument?"*
 - *"Find any financial obligations over $500K in this contract"*
 
-### Run locally
+The interface needs the two vLLM vision servers described in [Setup](#setup). Once those are running, `python3 app.py` serves Gradio on port 7860 and prints a public `gradio.live` link. Point the app at different model endpoints with `LLAMA_VISION_URL` and `QWEN_VL_URL`.
 
-```bash
-pip install -r requirements.txt
-python app.py
-```
-
-The app starts a Gradio interface at `http://localhost:7860`.
-
-### Deploy to Hugging Face Spaces
-
-1. Create a new Space with the Gradio SDK.
-2. Push this repository to the Space.
-3. Add any required model or API secrets in Space settings.
-4. The entry point is `app.py`.
+To host on a Hugging Face Space, use a GPU Space that can run both vision models and configure those endpoint URLs in Space secrets. A CPU Space will start but cannot answer document questions.
 
 ---
 ## Demo Screenshots
