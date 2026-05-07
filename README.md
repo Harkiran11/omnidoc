@@ -12,6 +12,19 @@
   <img src="https://img.shields.io/badge/License-Apache%202.0-green?style=flat-square" />
 </p>
 
+**[Live interactive product walkthrough](https://harkiran11.github.io/omnidoc/)** | [GPU setup](#setup)
+
+The hosted walkthrough showcases the Gradio interface, processing pipeline, measured performance, and real screenshots. Live PDF inference runs on an AMD Instinct MI300X host with both vLLM vision servers; see [Setup](#setup).
+
+![OmniDoc interactive walkthrough](docs/demo.jpg)
+
+<details>
+<summary>Table extraction view (click to view)</summary>
+
+![OmniDoc table extraction walkthrough](docs/demo-tables.jpg)
+
+</details>
+
 ---
 
 ## What This Is
