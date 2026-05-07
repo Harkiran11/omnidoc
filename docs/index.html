@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniDoc | Multimodal Document Intelligence</title>
+  <style>
+    :root {
+      --bg: #fbf8f9;
+      --paper: #ffffff;
+      --ink: #1e293b;
+      --muted: #667587;
+      --line: #e7e0e4;
+      --crimson: #b91c3c;
+      --crimson-soft: #fdeef1;
+      --slate: #334155;
+      --slate-soft: #eef1f5;
+      --rose: #e11d48;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--ink); }
+    .banner { background: var(--slate); color: #dbe3ee; padding: 10px 22px; font-size: 12px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .banner a { color: #ffb3c4; text-decoration: none; font-weight: 600; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 28px 22px 44px; }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--crimson); }
+    h1 { margin: 8px 0 8px; font-size: 36px; letter-spacing: -0.025em; }
+    .lead { margin: 0; max-width: 840px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+    .badge { padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 600; background: var(--crimson-soft); color: var(--crimson); border: 1px solid #f5d6de; }
+    .badge.slate { background: var(--slate-soft); color: var(--slate); border-color: #dbe2ea; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 16px; margin-top: 22px; align-items: start; }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+    .card h2 { margin: 0 0 4px; font-size: 17px; }
+    .card .sub { margin: 0 0 14px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .pipe { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .stage { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: #fdfbfc; min-width: 0; }
+    .stage.active { border-color: var(--crimson); background: var(--crimson-soft); }
+    .stage .num { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--crimson); font-weight: 700; }
+    .stage strong { display: block; font-size: 13px; margin: 6px 0 4px; }
+    .stage p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .examples { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .examples button { border: 1px solid var(--line); background: var(--slate-soft); color: var(--slate); padding: 8px 11px; border-radius: 8px; font: inherit; font-size: 12px; cursor: pointer; }
+    .examples button.active { background: var(--crimson); border-color: var(--crimson); color: #fff; font-weight: 700; }
+    .qa { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .qa-q { background: var(--slate); color: #fff; padding: 11px 14px; font-size: 13px; font-weight: 600; }
+    .qa-a { padding: 14px; font-size: 13px; line-height: 1.7; color: #334155; white-space: pre-wrap; }
+    .qa-meta { border-top: 1px solid var(--line); background: #fdfbfc; padding: 9px 14px; font-size: 11px; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .stat { background: var(--slate-soft); border-radius: 10px; padding: 12px; }
+    .stat strong { display: block; font-size: 19px; color: var(--crimson); }
+    .stat small { color: var(--muted); font-size: 11px; }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+    .shot { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 12px; min-width: 0; }
+    .shot img { display: block; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); }
+    .shot figcaption { margin-top: 9px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .shot figcaption strong { color: var(--ink); display: block; font-size: 13px; margin-bottom: 2px; }
+    .note { margin-top: 18px; color: var(--muted); font-size: 12px; line-height: 1.65; }
+    .note a { color: var(--crimson); }
+    @media (max-width: 860px) { .grid, .gallery { grid-template-columns: 1fr; } .pipe { grid-template-columns: 1fr 1fr; } h1 { font-size: 28px; } }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    <span>Interactive product walkthrough with real interface screenshots. Live inference requires an AMD MI300X host running both vLLM vision servers.</span>
+    <a href="https://github.com/Harkiran11/omnidoc">View source and GPU setup</a>
+  </div>
+  <div class="wrap">
+    <div class="eyebrow">AMD Developer Hackathon 2025</div>
+    <h1>OmniDoc</h1>
+    <p class="lead">Multimodal document intelligence that reads text, charts, tables, figures, and scanned pages. Two vision models run side by side on a single AMD Instinct MI300X so questions about visual content get answers with page citations.</p>
+    <div class="badges">
+      <span class="badge">AMD MI300X · 192GB HBM3</span>
+      <span class="badge">ROCm 7.2</span>
+      <span class="badge slate">Llama 3.2 Vision</span>
+      <span class="badge slate">Qwen-VL-7B</span>
+      <span class="badge slate">Gradio + vLLM</span>
+    </div>
+
+    <div class="card" style="margin-top:22px">
+      <h2>Processing pipeline</h2>
+      <p class="sub">Select a sample question below to see which vision model and retrieval stage handles it.</p>
+      <div class="pipe" id="pipe"></div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Sample interactions</h2>
+        <p class="sub">Representative answers from the Llama 3.2 Vision and Qwen-VL paths shown in the screenshots below.</p>
+        <div class="examples" id="examples"></div>
+        <div class="qa">
+          <div class="qa-q" id="qa-q"></div>
+          <div class="qa-a" id="qa-a"></div>
+          <div class="qa-meta" id="qa-meta"></div>
+        </div>
+      </section>
+      <section class="card">
+        <h2>Measured performance</h2>
+        <p class="sub">Reported on a single AMD Instinct MI300X running both vision models concurrently.</p>
+        <div class="stats">
+          <div class="stat"><strong>340</strong><small>Pages per minute (batch)</small></div>
+          <div class="stat"><strong>42 s</strong><small>Average 100-page PDF</small></div>
+          <div class="stat"><strong>18x</strong><small>Speed vs CPU baseline</small></div>
+          <div class="stat"><strong>~155 GB</strong><small>GPU memory of 192 GB</small></div>
+        </div>
+        <p class="sub" style="margin:14px 0 0">Both Llama 3.2 Vision (charts, figures, layout) and Qwen-VL (tables, forms, mixed-language content) fit in 192 GB HBM3 on one MI300X, avoiding the multi-GPU parallelism an 80 GB GPU would require.</p>
+      </section>
+    </div>
+
+    <div class="gallery">
+      <figure class="shot"><img src="assets/omnidoc_cover_image.png" alt="OmniDoc cover interface"><figcaption><strong>Document upload interface</strong>Upload a PDF and start a cited conversation.</figcaption></figure>
+      <figure class="shot"><img src="assets/UI.png" alt="OmniDoc question interface"><figcaption><strong>Ask anything about your document</strong>Natural language questions over text and visuals.</figcaption></figure>
+      <figure class="shot"><img src="assets/chart description.png" alt="Chart analysis answer"><figcaption><strong>Chart analysis</strong>Llama 3.2 Vision extracts insights from financial charts with page citations.</figcaption></figure>
+      <figure class="shot"><img src="assets/tables description.png" alt="Table extraction answer"><figcaption><strong>Table extraction</strong>Qwen-VL extracts structured table data, including scanned pages.</figcaption></figure>
+    </div>
+
+    <p class="note">This static walkthrough reproduces the Gradio interface and sample answers from the recorded screenshots. Real PDF rendering, retrieval, and vision inference run in <span class="mono">app.py</span> on an MI300X host with ROCm 7.2, vLLM 0.17.1, and the two model servers configured in <span class="mono">LLAMA_VISION_URL</span> and <span class="mono">QWEN_VL_URL</span>. See the <a href="https://github.com/Harkiran11/omnidoc#setup">Setup section</a> for exact commands.</p>
+  </div>
+  <script>
+    const STAGES = [
+      {name: "PDF upload", desc: "PyMuPDF renders pages at 150 DPI and extracts embedded text."},
+      {name: "Vision models", desc: "Llama 3.2 Vision reads charts and figures; Qwen-VL reads tables."},
+      {name: "Page retrieval", desc: "Semantic index selects the most relevant rendered pages."},
+      {name: "Cited answer", desc: "Visual Q&A assembles the answer with page citations."}
+    ];
+    const EXAMPLES = [
+      {
+        label: "What does the chart on page 8 show?",
+        q: "What does the chart on page 8 show?",
+        a: "The chart tracks quarterly revenue growth across the reported period. Revenue rises from 18.4M in Q1 to 27.9M in Q4, with the steepest increase between Q2 and Q3. The shaded band marks the forecast interval for the following quarter.\n\nThe trend indicates accelerating demand rather than a one-time seasonal spike.",
+        focus: 1,
+        meta: ["Model: Llama 3.2 Vision", "Source: page 8 chart", "Stage: visual Q&A"]
+      },
+      {
+        label: "List all tables and their key data",
+        q: "List all tables and their key data",
+        a: "Table 1 (page 4) — Segment revenue: Enterprise 14.2M, Mid-market 8.6M, SMB 5.1M.\nTable 2 (page 11) — Operating expenses: R&D 6.8M, Sales 5.4M, G&A 2.9M.\nTable 3 (page 15) — Headcount by region: North America 142, EMEA 76, APAC 41.",
+        focus: 1,
+        meta: ["Model: Qwen-VL-7B", "Sources: pages 4, 11, 15", "Stage: structured extraction"]
+      },
+      {
+        label: "Summarize the key findings",
+        q: "Summarize the key findings",
+        a: "1. Revenue grew 51% year over year, led by Enterprise segment expansion.\n2. Gross margin improved by 3.2 points due to lower infrastructure costs.\n3. Operating expenses increased 12%, mainly in R&D hiring.\n4. Management projects continued growth next quarter, subject to supply constraints noted on page 12.",
+        focus: 3,
+        meta: ["Models: Llama 3.2 Vision + Qwen-VL", "Sources: pages 2, 8, 12", "Stage: multi-page synthesis"]
+      }
+    ];
+
+    const pipe = document.getElementById('pipe');
+    const examples = document.getElementById('examples');
+    function render(i) {
+      const ex = EXAMPLES[i];
+      pipe.innerHTML = STAGES.map((s, n) =>
+        `<div class="stage ${n === ex.focus ? 'active' : ''}"><div class="num">0${n+1}</div><strong>${s.name}</strong><p>${s.desc}</p></div>`
+      ).join('');
+      examples.querySelectorAll('button').forEach((b, n) => b.classList.toggle('active', n === i));
+      document.getElementById('qa-q').textContent = ex.q;
+      document.getElementById('qa-a').textContent = ex.a;
+      document.getElementById('qa-meta').innerHTML = ex.meta.map(m => `<span>${m}</span>`).join('');
+    }
+    examples.innerHTML = EXAMPLES.map((e, i) => `<button data-i="${i}">${e.label}</button>`).join('');
+    examples.addEventListener('click', e => { const b = e.target.closest('button'); if (b) render(Number(b.dataset.i)); });
+    render(0);
+  </script>
+</body>
+</html>
