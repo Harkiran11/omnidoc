@@ -27,15 +27,29 @@ A financial report is 40% charts. A scientific paper's conclusions live in its f
 
 ---
 
-## Live Demo
-
-> Try it: [huggingface.co/spaces/your-org/omnidoc](https://huggingface.co/spaces/your-org/omnidoc)
+## Demo
 
 Upload any PDF and ask:
 - *"What does the chart on page 8 show?"*
 - *"List all tables and their key data"*
 - *"Which figures support the author's main argument?"*
 - *"Find any financial obligations over $500K in this contract"*
+
+### Run locally
+
+```bash
+pip install -r requirements.txt
+python app.py
+```
+
+The app starts a Gradio interface at `http://localhost:7860`.
+
+### Deploy to Hugging Face Spaces
+
+1. Create a new Space with the Gradio SDK.
+2. Push this repository to the Space.
+3. Add any required model or API secrets in Space settings.
+4. The entry point is `app.py`.
 
 ---
 ## Demo Screenshots
